@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Посетитель as Guest
+actor Пользователь as User
+actor "NASA/JPL" as NASA
+User --|> Guest
+rectangle Орбита {
+usecase "Исследовать карту" as Map
+usecase "Выбрать период" as Period
+usecase "Получить данные" as Data
+usecase "Просмотреть аналитику" as Stats
+usecase "Экспорт CSV" as CSV
+usecase "Регистрация и вход" as Auth
+usecase "Управлять избранным" as Saved
+}
+Guest --> Map
+Guest --> Period
+Guest --> Stats
+Guest --> CSV
+Guest --> Auth
+User --> Saved
+Period ..> Data : <<include>>
+NASA --> Data
+@enduml

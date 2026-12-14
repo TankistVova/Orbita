@@ -1,0 +1,3 @@
+import {DatabaseSync} from 'node:sqlite';import {mkdirSync,readFileSync} from 'node:fs';
+const dir=process.env.ORBITA_DATA||'.data';mkdirSync(dir,{recursive:true});const db=new DatabaseSync(dir+'/orbita.sqlite');db.exec(readFileSync(new URL('../db/0000.sql',import.meta.url),'utf8'));
+const rows=JSON.parse(readFileSync(new URL('../reference/jpl-cache.json',import.meta.url),'utf8'));db.exec('BEGIN');try{for(const r of rows)db.prepare('INSERT OR REPLACE INTO api_cache VALUES(?,?,?)').run(r.key,r.payload,r.updated_at);db.exec('COMMIT');console.log(`Импортировано: ${rows.length}`);}catch(e){db.exec('ROLLBACK');throw e;}finally{db.close();}

@@ -1,0 +1,28 @@
+[Unit]
+Description=Orbita asteroid explorer
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/orbita/current
+ExecStart=/opt/orbita/runtime/bin/node /opt/orbita/current/server.mjs --production
+Environment=NODE_ENV=production
+Environment=PORT=5174
+Environment=ORBITA_DATA=/var/lib/orbita
+Environment=ORBITA_TRUST_PROXY=1
+EnvironmentFile=-/etc/orbita.env
+StateDirectory=orbita
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/orbita
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

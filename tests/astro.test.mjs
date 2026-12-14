@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {position,planetOrbits,normalizeCAD,diameter,AU,julian} from '../lib/astro.mjs';
+import {hashPassword,verifyPassword,token,tokenHash} from '../lib/auth.mjs';
+const base={a:1,e:0,i:0,om:0,w:0,ma:0,n:1,epoch:2451545};
+test('Круговая орбита: четверть оборота',()=>{const p=position(base,2451635);assert.ok(Math.abs(p[0])<1e-10);assert.ok(Math.abs(p[1]-1)<1e-10);});
+test('Перицентр и апоцентр',()=>{for(const ma of [0,180]){const p=position({...base,e:.6,ma},base.epoch);assert.ok(Math.abs(Math.hypot(...p)-(ma===0?.4:1.6))<1e-10);}});
+test('Вытянутая орбита удовлетворяет уравнению эллипса',()=>{const o={...base,e:.97,ma:27};const [x,y]=position(o,base.epoch);assert.ok(Math.abs((x+o.e)**2+y*y/(1-o.e**2)-1)<1e-10);assert.throws(()=>position({...base,e:1},base.epoch));});
+test('Земля около 1 а.е.',()=>{const jd=julian('2026-10-28'),p=position(planetOrbits(jd)[2],jd);assert.ok(Math.hypot(...p)>.98&&Math.hypot(...p)<1.02);});
+test('Нормализация CAD и неизвестные размеры',()=>{const [r]=normalizeCAD({fields:['des','jd','dist','v_rel','h','diameter'],data:[['X','2461341','.01','12',null,null]]});assert.equal(r.distanceKm,.01*AU);assert.equal(r.diameter,null);assert.equal(diameter(20,.3),300);assert.ok(diameter(20,null)>300);});
+test('Пароли: случайная соль и проверка',async()=>{const a=await hashPassword('test-password-123'),b=await hashPassword('test-password-123');assert.notEqual(a,b);assert.equal(await verifyPassword('test-password-123',a),true);assert.equal(await verifyPassword('wrong-password',a),false);});
+test('Токен: 256 бит и SHA256',()=>{const a=token();assert.equal(a.length,64);assert.notEqual(a,token());assert.equal(tokenHash(a).length,64);assert.notEqual(a,tokenHash(a));});

@@ -1,0 +1,42 @@
+{
+  "name": "orbita-restored",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "start": "node server.mjs --production",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node tests/integration.mjs",
+    "seed": "node scripts/seed-local.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  },
+  "description": "Интерактивная карта орбит астероидов и анализ сближений с Землёй на данных NASA/JPL",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TankistVova/Orbita.git"
+  },
+  "homepage": "https://github.com/TankistVova/Orbita#readme",
+  "keywords": [
+    "asteroids",
+    "orbits",
+    "nasa",
+    "jpl",
+    "react",
+    "typescript",
+    "sqlite",
+    "astronomy"
+  ]
+}

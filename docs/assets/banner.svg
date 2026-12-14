@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+  <title id="title">Орбита — ближе к космосу</title>
+  <desc id="desc">Интерактивная карта орбит и сближений астероидов. Тёмный фон, светящиеся орбиты и планеты.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e2b"/><stop offset="1" stop-color="#080f17"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f3bb8255"/><stop offset="1" stop-color="#f3bb8200"/></radialGradient>
+    <linearGradient id="orbit"><stop stop-color="#edb184"/><stop offset="1" stop-color="#edb18422"/></linearGradient>
+  </defs>
+  <rect width="1280" height="380" rx="20" fill="url(#bg)"/>
+  <g fill="#a2b9cb" opacity=".4"><circle cx="710" cy="42" r="1"/><circle cx="1160" cy="72" r="1.5"/><circle cx="820" cy="320" r="1"/><circle cx="1080" cy="300" r="1"/><circle cx="1195" cy="208" r="1"/><circle cx="650" cy="292" r="1"/><circle cx="910" cy="58" r="1"/><circle cx="1020" cy="32" r="1.5"/><circle cx="733" cy="147" r="1"/><circle cx="1210" cy="345" r="1"/></g>
+  <g transform="translate(940 190) rotate(-17)">
+    <ellipse rx="285" ry="125" fill="none" stroke="#304656"/>
+    <ellipse rx="205" ry="90" fill="none" stroke="#446e783f"/>
+    <ellipse rx="135" ry="59" fill="none" stroke="#7196a13f"/>
+    <ellipse cx="-40" cy="-16" rx="258" ry="102" fill="none" stroke="url(#orbit)" stroke-width="2" transform="rotate(-20)"/>
+    <circle r="85" fill="url(#glow)"/>
+    <circle r="9" fill="#ffdfa4"/>
+    <circle cx="168" cy="52" r="6" fill="#78c7d8"/>
+    <circle cx="-228" cy="-68" r="5" fill="#edb184"/>
+    <circle cx="-102" cy="38" r="4" fill="#c7b497"/>
+  </g>
+  <g transform="translate(62 68)" fill="none" stroke="#edb184" stroke-width="2.5"><ellipse cx="22" cy="22" rx="18" ry="23" transform="rotate(30 22 22)"/><circle cx="22" cy="22" r="8"/><circle cx="31" cy="2" r="4" fill="#101e2b"/></g>
+  <text x="120" y="107" fill="#eff5f9" font-family="Segoe UI,Arial,sans-serif" font-size="50" font-weight="700" letter-spacing="-2">орбита<tspan fill="#edb184">.</tspan></text>
+  <text x="65" y="151" fill="#edb184" font-family="Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="4">БЛИЖЕ К КОСМОСУ</text>
+  <text x="64" y="220" fill="#e2eaf0" font-family="Segoe UI,Arial,sans-serif" font-size="25">У каждого исследователя — своя орбита.</text>
+  <text x="65" y="258" fill="#94a8ba" font-family="Segoe UI,Arial,sans-serif" font-size="16">Карта орбит · сближения с Землёй · данные NASA / JPL</text>
+  <rect x="64" y="299" width="169" height="32" rx="16" fill="#edb18415" stroke="#edb18455"/>
+  <text x="84" y="320" fill="#edb184" font-family="Segoe UI,Arial,sans-serif" font-size="12">ИССЛЕДУЙТЕ НЕБО</text>
+</svg>

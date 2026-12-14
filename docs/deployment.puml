@@ -1,0 +1,36 @@
+@startuml
+title Орбита — фактическое размещение на VPS
+skinparam componentStyle rectangle
+node "Устройство пользователя" {
+  node "Браузер" {
+    component "React 19 + TypeScript\nCanvas 2D" as UI
+  }
+}
+node "VPS — Ubuntu 24.04\n31.57.20.10" {
+  node "Nginx :80" as Proxy
+  node "Node.js 24\n127.0.0.1:5174" {
+    component "server.mjs\nHTTP API" as API
+  }
+  database "SQLite\n/var/lib/orbita/orbita.sqlite" as DB
+  artifact "/opt/orbita/current/dist\nHTML, JavaScript, CSS" as Assets
+  component "systemd\norbita.service" as Service
+}
+cloud "NASA/JPL" {
+  component "CAD API" as CAD
+  component "SBDB API" as SBDB
+}
+cloud "NASA Image Library" as Images
+UI --> Proxy : HTTP, cookie session
+Proxy --> API : HTTP, loopback
+API --> Assets : чтение файлов
+API --> DB : SQL
+API --> CAD : HTTPS
+API --> SBDB : HTTPS
+API --> Images : HTTPS, поиск снимка
+UI --> Images : HTTPS, загрузка изображения
+Service ..> API : запуск и перезапуск
+note bottom of Proxy
+Текущее размещение по HTTP.
+HTTPS-сертификат пока не настроен.
+end note
+@enduml

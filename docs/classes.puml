@@ -1,0 +1,76 @@
+@startuml
+class Asteroid <<type>> {
+ designation: string
+ name: string
+ pha: boolean
+ orbitClass: string
+ period: number
+}
+class Orbit <<type>> {
+ a: number
+ e: number
+ i: number
+ om: number
+ w: number
+ ma: number
+ n: number
+ epoch: number
+}
+class Approach <<type>> {
+ designation: string
+ name: string
+ jd: number
+ date: string
+ distanceAU: number
+ distanceKm: number
+ distanceLD: number
+ velocity: number
+ diameter: number?
+ estimated: boolean
+}
+class users <<table>> {
+ id: TEXT [PK]
+ email: TEXT [UNIQUE]
+ name: TEXT
+ password_hash: TEXT
+ created_at: INTEGER
+}
+class sessions <<table>> {
+ token_hash: TEXT [PK]
+ user_id: TEXT [FK]
+ expires_at: INTEGER
+}
+class bookmarks <<table>> {
+ user_id: TEXT [PK part]
+ designation: TEXT [PK part]
+ payload: TEXT
+ created_at: INTEGER
+}
+class api_cache <<table>> {
+ key: TEXT [PK]
+ payload: TEXT
+ updated_at: INTEGER
+}
+class auth_limits <<table>> {
+ key: TEXT [PK]
+ attempts: INTEGER
+ expires_at: INTEGER
+}
+class astro <<module>> {
+ position()
+ normalizeCAD()
+ normalizeSBDB()
+ diameter()
+ planetOrbits()
+}
+class jpl <<module>> {
+ approaches()
+ asteroid()
+}
+Asteroid "1" -- "0..1" Orbit
+Asteroid "1" -- "*" Approach
+users "1" -- "*" sessions
+users "1" -- "*" bookmarks : session ownership
+jpl --> api_cache
+jpl --> astro
+@enduml
